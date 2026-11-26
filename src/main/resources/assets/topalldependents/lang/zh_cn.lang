@@ -185,3 +185,16 @@ top.magic.none=无
 top.magic.demon_will=恶魔意志
 top.magic.life_essence=生命源质
 top.magic.mana=魔力： %s
+
+top.rftools.receiver.channel=频道：%s
+top.rftools.receiver.owner=所有者：%s
+top.rftools.receiver.owner_channel=所有者：%1$s（安全频道：%2$s）
+top.rftools.receiver.output=红石输出：%s
+top.rftools.receiver.analog_on=模拟模式：开启
+top.rftools.receiver.analog_off=模拟模式：关闭
+top.rftools.receiver.shift=<按住 Shift 查看详情>
+top.rftools.receiver.unpaired=尚未设置频道。请手持另一个发射器
+top.rftools.receiver.pair=或接收器右键点击此方块以配对。
+top.rftools.receiver.help_signal=此方块输出已配对发射器的红石信号。
+top.rftools.receiver.help_transmitter=手持接收器，右键点击发射器
+top.rftools.receiver.help_receiver=或另一个接收器即可配对。

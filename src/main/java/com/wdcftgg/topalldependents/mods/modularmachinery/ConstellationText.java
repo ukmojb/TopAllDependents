@@ -15,7 +15,6 @@ public final class ConstellationText {
             return Tools.translate("top.magic.none");
         }
 
-        // NBT 保留星座的完整语言 key，避免不同 Astral Sorcery 版本的名称方法差异。
         NBTTagCompound data = new NBTTagCompound();
         constellation.writeToNBT(data);
         String key = data.getString(IConstellation.getDefaultSaveKey());

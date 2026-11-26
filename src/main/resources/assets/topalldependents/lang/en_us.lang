@@ -198,3 +198,16 @@ top.magic.none=None
 top.magic.demon_will=Demon Will
 top.magic.life_essence=Life Essence
 top.magic.mana=Mana: %s
+
+top.rftools.receiver.channel=Channel: %s
+top.rftools.receiver.owner=Owned by: %s
+top.rftools.receiver.owner_channel=Owned by: %1$s (channel %2$s)
+top.rftools.receiver.output=Output: %s
+top.rftools.receiver.analog_on=Analog mode: enabled
+top.rftools.receiver.analog_off=Analog mode: disabled
+top.rftools.receiver.shift=<Press Shift>
+top.rftools.receiver.unpaired=No channel set! Right-click with another
+top.rftools.receiver.pair=transmitter or receiver to pair
+top.rftools.receiver.help_signal=This logic block sends redstone signals from
+top.rftools.receiver.help_transmitter=a linked transmitter. Right click on a transmitter
+top.rftools.receiver.help_receiver=(or other receiver) to link

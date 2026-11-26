@@ -11,6 +11,8 @@ import com.wdcftgg.topalldependents.mods.botaniverse.MoreSpark;
 import com.wdcftgg.topalldependents.mods.dynamictrees.DynamicTreesInfoProvider;
 import com.wdcftgg.topalldependents.mods.ember_top.*;
 import com.wdcftgg.topalldependents.mods.projecte.ProjectEInfoProvider;
+import com.wdcftgg.topalldependents.mods.fluxnetworks.FluxControllerTitle;
+import com.wdcftgg.topalldependents.mods.rftools.ReceiverProbeInfo;
 import com.wdcftgg.topalldependents.mods.thaumcraft.AspectElement;
 import com.wdcftgg.topalldependents.mods.thaumcraft.Smelter;
 import com.wdcftgg.topalldependents.mods.thaumcraft.ThaumHighlightInfoProvider;
@@ -27,6 +29,23 @@ import mcjty.theoneprobe.apiimpl.TheOneProbeImp;
 import net.minecraftforge.fml.common.Loader;
 
 public class TOPHandler {
+    public static void localizeModProviders() {
+        TheOneProbeImp probe = TheOneProbe.theOneProbeImp;
+        if (Loader.isModLoaded("rftools")) {
+            probe.getProviders().replaceAll(provider -> "mcjtylib:default".equals(provider.getID())
+                    ? new ReceiverProbeInfo(provider) : provider);
+        }
+        if (Loader.isModLoaded("fluxnetworks")) {
+            for (int i = 0; i < probe.getBlockOverrides().size(); i++) {
+                if (probe.getBlockOverrides().get(i).getClass().getName().equals(
+                        "sonar.fluxnetworks.common.integration.TOPIntegration$FluxConnectorDisplayOverride")) {
+                    probe.getBlockOverrides().add(i, new FluxControllerTitle());
+                    break;
+                }
+            }
+        }
+    }
+
     public static void registerTips() {
         TheOneProbeImp theOneProbeImp = TheOneProbe.theOneProbeImp;
         if (Config.Botaniatop) {

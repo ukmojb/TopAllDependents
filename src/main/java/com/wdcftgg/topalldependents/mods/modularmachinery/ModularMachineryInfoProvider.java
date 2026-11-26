@@ -14,13 +14,15 @@ import mcjty.theoneprobe.api.ProbeMode;
 import mcjty.theoneprobe.api.TextStyleClass;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.util.text.ITextComponent;
-import net.minecraft.util.text.TextComponentString;
 import net.minecraft.world.World;
 
 import java.util.List;
 
 public class ModularMachineryInfoProvider implements IProbeInfoProvider {
+
+    // MMCE 的 TileStarlightInput 在被动收集与接收星能时均使用此上限。
+    private static final int STARLIGHT_CAPACITY = 10000;
+    private static final int CONSTELLATIONS_PER_ROW = 4;
 
     @Override
     public String getID() {
@@ -32,7 +34,7 @@ public class ModularMachineryInfoProvider implements IProbeInfoProvider {
         Object tile = world.getTileEntity(data.getPos());
 
         if (tile instanceof TileStarlightInput) {
-            addValue(probeInfo, "starlight", Integer.toString(((TileStarlightInput) tile).getStarlightStored()));
+            addValue(probeInfo, "starlight", ((TileStarlightInput) tile).getStarlightStored() + "/" + STARLIGHT_CAPACITY);
         } else if (tile instanceof TileStarlightOutput) {
             TileStarlightOutput starlightOutput = (TileStarlightOutput) tile;
             addValue(probeInfo, "starlight", Float.toString(starlightOutput.getStarlightProduced()));
@@ -44,23 +46,26 @@ public class ModularMachineryInfoProvider implements IProbeInfoProvider {
                     : constellationSkyHandler.getWorldHandler(world);
             List<IConstellation> constellations = skyHandler == null
                     ? null
-                    : skyHandler.getSortedActiveConstellations();
-            if (constellations == null || constellations.isEmpty()) {
-                addValue(probeInfo, "active_constellations", Tools.translate("top.magic.none"));
-            } else {
-                ITextComponent names = new TextComponentString("");
+                    : skyHandler.getActiveConstellations();
+            IProbeInfo row = probeInfo.horizontal();
+            row.text(Tools.text(TextStyleClass.LABEL, Tools.translate("top.magic.active_constellations"), ":"));
+            IProbeInfo[] columns = new IProbeInfo[CONSTELLATIONS_PER_ROW];
+            int count = 0;
+            if (constellations != null) {
                 for (IConstellation constellation : constellations) {
-                    if (constellation != null) {
-                        if (!names.getSiblings().isEmpty()) {
-                            names.appendText(", ");
-                        }
-                        names.appendSibling(ConstellationText.translate(constellation));
+                    if (constellation == null) {
+                        continue;
                     }
+                    int column = count % CONSTELLATIONS_PER_ROW;
+                    if (columns[column] == null) {
+                        columns[column] = row.vertical();
+                    }
+                    columns[column].text(Tools.text(TextStyleClass.INFO, ConstellationText.translate(constellation)));
+                    count++;
                 }
-                ITextComponent activeConstellations = names.getSiblings().isEmpty()
-                        ? Tools.translate("top.magic.none")
-                        : names;
-                addValue(probeInfo, "active_constellations", activeConstellations);
+            }
+            if (count == 0) {
+                row.text(Tools.text(TextStyleClass.INFO, Tools.translate("top.magic.none")));
             }
         }
     }
